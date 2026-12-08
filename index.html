@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <title>Secret Santa</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pine: #183c32;
+      --pine-light: #285747;
+      --cream: #fffaf0;
+      --paper: #fffdf8;
+      --red: #b9413b;
+      --ink: #26332d;
+      --muted: #737b70;
+      --line: #e8e1d3;
+      --gold: #d3a94f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 8%, #ffffffa8 0, transparent 38%),
+        var(--cream);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .topbar {
+      height: 7px;
+      background: repeating-linear-gradient(135deg, var(--red) 0 12px, #fff 12px 24px, var(--pine) 24px 36px, #fff 36px 48px);
+    }
+    main { width: min(100% - 32px, 520px); margin: 56px auto 40px; }
+    .brand { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--pine); }
+    .brand-icon { font-size: 25px; }
+    .brand-name { font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 17px 0 8px; color: var(--pine); text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: clamp(38px, 9vw, 54px); font-weight: 600; letter-spacing: -.045em; }
+    .intro { max-width: 390px; margin: 0 auto; color: var(--muted); text-align: center; line-height: 1.65; }
+    .card { margin-top: 32px; padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: 0 16px 45px #362b1610; }
+    .card h2 { margin: 0 0 20px; color: var(--pine); font-family: Georgia, "Times New Roman", serif; font-size: 23px; font-weight: 600; }
+    .field { margin-top: 16px; }
+    label { display: block; margin-bottom: 7px; color: #414b44; font-size: 13px; font-weight: 700; }
+    select, input {
+      display: block; width: 100%; min-height: 48px; padding: 11px 13px;
+      border: 1px solid #dcd7ca; border-radius: 10px; background: #fff;
+      color: var(--ink); font: inherit; font-size: 15px;
+    }
+    select:focus, input:focus { outline: 3px solid #d3a94f55; border-color: var(--gold); }
+    .hint { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    button {
+      width: 100%; min-height: 49px; margin-top: 23px; padding: 12px 16px;
+      border: 0; border-radius: 10px; background: var(--pine); color: #fff;
+      font: inherit; font-size: 15px; font-weight: 750; cursor: pointer;
+      transition: background .15s, transform .15s;
+    }
+    button:hover { background: var(--pine-light); }
+    button:active { transform: translateY(1px); }
+    .first-time { margin: 18px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
+    .first-time a { color: var(--pine); font-weight: 750; text-underline-offset: 3px; }
+    .message { min-height: 20px; margin: 15px 0 0; color: var(--red); text-align: center; font-size: 13px; }
+    .result { display: none; margin-top: 18px; padding: 16px; border: 1px solid #d9e7dc; border-radius: 12px; background: #f2f8f2; text-align: center; }
+    .result-label { margin: 0; color: var(--muted); font-size: 13px; }
+    .result-name { margin: 7px 0 0; color: var(--pine); font-family: Georgia, "Times New Roman", serif; font-size: 27px; }
+    footer { margin: 22px 10px 0; color: #929486; text-align: center; font-size: 12px; }
+    @media (max-width: 480px) { main { margin-top: 36px; } .card { padding: 23px 20px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar" aria-hidden="true"></div>
+  <main>
+    <header>
+      <div class="brand"><span class="brand-icon" aria-hidden="true">🎁</span><span class="brand-name">Natale insieme</span></div>
+      <h1>Secret Santa</h1>
+      <p class="intro">Una sorpresa, un pensiero speciale. Accedi per scoprire a chi farai il tuo regalo.</p>
+    </header>
+
+    <section class="card" aria-labelledby="login-title">
+      <h2 id="login-title">Accedi</h2>
+      <form id="login-form">
+        <div class="field">
+          <label for="participant">Il tuo nome</label>
+          <select id="participant" name="participant" autocomplete="username" required>
+            <option value="" selected disabled>Scegli il tuo nome</option>
+            <!-- Il tuo JavaScript può aggiungere qui i nomi dei partecipanti. -->
+          </select>
+        </div>
+        <div class="field">
+          <label for="invite-code">Il tuo codice</label>
+          <input id="invite-code" name="inviteCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Inserisci il tuo codice personale" required>
+        </div>
+        <button type="submit">Scopri il tuo Secret Santa</button>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <div id="result" class="result" aria-live="polite">
+          <p class="result-label">Il tuo regalo sarà per…</p>
+          <p id="recipient" class="result-name"></p>
+        </div>
+      </form>
+
+    </section>
+    <footer>Il tuo abbinamento è una sorpresa: non dirlo a nessuno! ✨</footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
